@@ -1,0 +1,138 @@
+{
+  "top_features": [
+    {
+      "feature": "number_inpatient",
+      "mean_abs_shap": 0.2445
+    },
+    {
+      "feature": "discharge_disposition_id_1",
+      "mean_abs_shap": 0.1767
+    },
+    {
+      "feature": "prior_visits",
+      "mean_abs_shap": 0.0909
+    },
+    {
+      "feature": "age_years",
+      "mean_abs_shap": 0.0583
+    },
+    {
+      "feature": "number_diagnoses",
+      "mean_abs_shap": 0.0447
+    },
+    {
+      "feature": "n_meds_active",
+      "mean_abs_shap": 0.0436
+    },
+    {
+      "feature": "diag_1_group_Circulatory",
+      "mean_abs_shap": 0.0423
+    },
+    {
+      "feature": "discharge_disposition_id_22",
+      "mean_abs_shap": 0.0416
+    },
+    {
+      "feature": "time_in_hospital",
+      "mean_abs_shap": 0.0346
+    },
+    {
+      "feature": "num_medications",
+      "mean_abs_shap": 0.0286
+    },
+    {
+      "feature": "insulin_No",
+      "mean_abs_shap": 0.028
+    },
+    {
+      "feature": "num_lab_procedures",
+      "mean_abs_shap": 0.0275
+    },
+    {
+      "feature": "discharge_disposition_id_6",
+      "mean_abs_shap": 0.0227
+    },
+    {
+      "feature": "discharge_disposition_id_3",
+      "mean_abs_shap": 0.0197
+    },
+    {
+      "feature": "number_emergency",
+      "mean_abs_shap": 0.019
+    }
+  ],
+  "fairness": {
+    "race": {
+      "by_group": {
+        "AfricanAmerican": {
+          "selection_rate": 0.2239,
+          "recall": 0.4019,
+          "base_rate": 0.1122,
+          "n": 3770
+        },
+        "Caucasian": {
+          "selection_rate": 0.1985,
+          "recall": 0.3818,
+          "base_rate": 0.1098,
+          "n": 14724
+        },
+        "Hispanic": {
+          "selection_rate": 0.1572,
+          "recall": 0.3226,
+          "base_rate": 0.0799,
+          "n": 388
+        },
+        "Unknown": {
+          "selection_rate": 0.1172,
+          "recall": 0.2857,
+          "base_rate": 0.0524,
+          "n": 401
+        }
+      },
+      "recall_gap": 0.1162,
+      "selection_rate_ratio": 0.5235
+    },
+    "gender": {
+      "by_group": {
+        "Female": {
+          "selection_rate": 0.2075,
+          "recall": 0.3805,
+          "base_rate": 0.1083,
+          "n": 10630
+        },
+        "Male": {
+          "selection_rate": 0.191,
+          "recall": 0.3897,
+          "base_rate": 0.1091,
+          "n": 9056
+        }
+      },
+      "recall_gap": 0.0091,
+      "selection_rate_ratio": 0.9205
+    },
+    "age": {
+      "by_group": {
+        "<50": {
+          "selection_rate": 0.1871,
+          "recall": 0.4099,
+          "base_rate": 0.1025,
+          "n": 3142
+        },
+        "50-69": {
+          "selection_rate": 0.1788,
+          "recall": 0.3814,
+          "base_rate": 0.1035,
+          "n": 7901
+        },
+        "70+": {
+          "selection_rate": 0.2239,
+          "recall": 0.3794,
+          "base_rate": 0.1156,
+          "n": 8643
+        }
+      },
+      "recall_gap": 0.0306,
+      "selection_rate_ratio": 0.7988
+    }
+  }
+}

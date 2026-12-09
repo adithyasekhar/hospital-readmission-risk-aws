@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+model/
+data/
+reports/test_predictions.csv
