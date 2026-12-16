@@ -1,0 +1,22 @@
+{
+  "region": "us-east-2",
+  "endpoint": "readmission-risk-serverless",
+  "job": "readmission-train-2026-12-16-14-33-24-837",
+  "model_data": "s3://<bucket>/readmission/model/model.tar.gz",
+  "sample_response": {
+    "predictions": [
+      {
+        "readmission_risk": 0.0448,
+        "risk_tier": "low"
+      },
+      {
+        "readmission_risk": 0.1756,
+        "risk_tier": "medium"
+      },
+      {
+        "readmission_risk": 0.0639,
+        "risk_tier": "low"
+      }
+    ]
+  }
+}

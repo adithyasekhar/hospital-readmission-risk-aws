@@ -83,15 +83,19 @@ is audited at the operating point a hospital would actually use (flag the top 20
 ```mermaid
 flowchart LR
     A[UCI dataset<br/>101,766 encounters] -->|upload| B[(Amazon S3)]
-    B --> C[SageMaker Training Job<br/>scikit-learn container<br/>features.py + train.py]
+    B --> C[SageMaker Processing Job<br/>scikit-learn container, ml.t3.medium<br/>features.py + train.py]
     C -->|model.tar.gz| B
     B --> D[SageMaker Serverless Endpoint<br/>inference.py]
     E[Care-team app / batch job] -->|JSON encounter| D
     D -->|risk score + tier| E
 ```
 
-- **Same code everywhere:** `src/train.py` runs unchanged on a laptop and as a SageMaker training job (it reads
-  the `SM_*` environment variables), and `src/features.py` is shared by training and inference.
+- **Same code everywhere:** `src/train.py` runs unchanged on a laptop, as a SageMaker Processing job (the
+  default) or as a SageMaker Training job (`--training-job`), and `src/features.py` is shared by training and
+  inference.
+- **Why a Processing job:** new AWS accounts start with a quota of 0 for every SageMaker *training-job* instance
+  type, but `ml.t3.medium` *processing* jobs are allowed by default. Both run the same script in the same
+  container, so the model is pickled with exactly the library versions the endpoint serves it with.
 - **Serverless inference:** no always-on instance, so it costs nothing while idle.
 - **Risk tiers sized to capacity:** the endpoint returns `high` (top 10%), `medium` (next 20%) or `low`, with
   thresholds learned during training.
@@ -100,6 +104,19 @@ flowchart LR
 POST /invocations  {"instances": [{"age": "[70-80)", "time_in_hospital": 5, "number_inpatient": 3, "diag_1": "428", ...}]}
 -> {"predictions": [{"readmission_risk": 0.1874, "risk_tier": "medium"}]}
 ```
+
+## AWS deployment (live run, December 2026)
+
+| | Result |
+|---|---|
+| Training | SageMaker Processing job on `ml.t3.medium`, scikit-learn 1.2-1 container, 702 trees after early stopping |
+| Cloud-trained model, same held-out test set | ROC-AUC **0.6725**, PR-AUC 0.221, Brier 0.092. Top 10% outreach catches 24.4% of readmissions (**2.44x lift**) |
+| Endpoint | `readmission-risk-serverless`, SageMaker Serverless Inference (3 GB, max concurrency 2), us-east-2 |
+| Latency (warm, 20 single-patient requests from a laptop) | median **881 ms**, p90 961 ms |
+| Cost | Training job about $0.01, endpoint $0 while idle (pay per request) |
+
+The cloud model's numbers differ from the laptop run in the third decimal place because the container uses
+XGBoost 1.7.6 rather than 3.x.
 
 ## Methodology
 
@@ -128,11 +145,11 @@ python src/analyze.py    # EDA, SHAP, fairness audit -> figures/
 ```bash
 aws login                 # or: aws configure sso
 python aws/setup_role.py  # one-time: IAM execution role for SageMaker
-python aws/deploy.py      # S3 upload -> training job -> serverless endpoint -> test request
+python aws/deploy.py      # S3 upload -> SageMaker job trains model -> serverless endpoint -> test request
 python aws/teardown.py    # delete the endpoint when finished
 ```
 
-**Estimated cost:** about $0.02 for the training job, fractions of a cent per 1,000 predictions, and pennies
+**Measured cost:** about $0.01 for the training job, fractions of a cent per 1,000 predictions, and pennies
 for S3. No idle charges.
 
 ## Limitations and next steps

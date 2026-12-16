@@ -1,0 +1,96 @@
+{
+  "data": {
+    "train_encounters": 79654,
+    "test_encounters": 19686,
+    "train_patients": 56002,
+    "test_patients": 13985,
+    "positive_rate_test": 0.1087
+  },
+  "logistic_regression": {
+    "roc_auc": 0.6606,
+    "pr_auc": 0.2051,
+    "brier": 0.0932
+  },
+  "xgboost": {
+    "roc_auc": 0.6725,
+    "pr_auc": 0.2208,
+    "brier": 0.0923,
+    "n_estimators": 702
+  },
+  "capacity_xgboost": [
+    {
+      "outreach_pct": 5,
+      "patients_contacted": 984,
+      "readmissions_caught": 315,
+      "recall": 0.1473,
+      "precision": 0.3201,
+      "lift_vs_random": 2.95,
+      "threshold": 0.2468
+    },
+    {
+      "outreach_pct": 10,
+      "patients_contacted": 1969,
+      "readmissions_caught": 522,
+      "recall": 0.244,
+      "precision": 0.2651,
+      "lift_vs_random": 2.44,
+      "threshold": 0.1972
+    },
+    {
+      "outreach_pct": 20,
+      "patients_contacted": 3937,
+      "readmissions_caught": 846,
+      "recall": 0.3955,
+      "precision": 0.2149,
+      "lift_vs_random": 1.98,
+      "threshold": 0.1522
+    },
+    {
+      "outreach_pct": 30,
+      "patients_contacted": 5906,
+      "readmissions_caught": 1109,
+      "recall": 0.5185,
+      "precision": 0.1878,
+      "lift_vs_random": 1.73,
+      "threshold": 0.1282
+    }
+  ],
+  "capacity_logreg": [
+    {
+      "outreach_pct": 5,
+      "patients_contacted": 984,
+      "readmissions_caught": 301,
+      "recall": 0.1407,
+      "precision": 0.3059,
+      "lift_vs_random": 2.82,
+      "threshold": 0.2415
+    },
+    {
+      "outreach_pct": 10,
+      "patients_contacted": 1969,
+      "readmissions_caught": 512,
+      "recall": 0.2394,
+      "precision": 0.26,
+      "lift_vs_random": 2.39,
+      "threshold": 0.1844
+    },
+    {
+      "outreach_pct": 20,
+      "patients_contacted": 3937,
+      "readmissions_caught": 799,
+      "recall": 0.3735,
+      "precision": 0.2029,
+      "lift_vs_random": 1.87,
+      "threshold": 0.1407
+    },
+    {
+      "outreach_pct": 30,
+      "patients_contacted": 5906,
+      "readmissions_caught": 1071,
+      "recall": 0.5007,
+      "precision": 0.1813,
+      "lift_vs_random": 1.67,
+      "threshold": 0.1202
+    }
+  ]
+}
